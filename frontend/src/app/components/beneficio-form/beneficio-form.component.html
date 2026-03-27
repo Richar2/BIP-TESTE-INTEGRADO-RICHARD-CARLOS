@@ -1,0 +1,43 @@
+<h2>{{ editando ? 'Editar' : 'Novo' }} Beneficio</h2>
+
+<div *ngIf="erro" class="alert alert-error">{{ erro }}</div>
+
+<p *ngIf="carregando" style="color: #1976d2;">Carregando dados...</p>
+
+<div class="card" *ngIf="!carregando">
+  <form [formGroup]="form" (ngSubmit)="salvar()">
+    <div class="form-group">
+      <label for="nome">Nome *</label>
+      <input id="nome" formControlName="nome" type="text" placeholder="Nome do beneficio">
+      <div class="error-text" *ngIf="form.get('nome')?.invalid && form.get('nome')?.touched">
+        Nome e obrigatorio (max 100 caracteres)
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="descricao">Descricao</label>
+      <textarea id="descricao" formControlName="descricao" rows="3" placeholder="Descricao do beneficio"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="valor">Valor (R$) *</label>
+      <input id="valor" formControlName="valor" type="number" step="0.01" min="0">
+      <div class="error-text" *ngIf="form.get('valor')?.invalid && form.get('valor')?.touched">
+        Valor e obrigatorio e deve ser >= 0
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>
+        <input formControlName="ativo" type="checkbox"> Ativo
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-success" [disabled]="form.invalid || salvando">
+        {{ salvando ? 'Salvando...' : 'Salvar' }}
+      </button>
+      <button type="button" class="btn btn-danger" (click)="cancelar()" [disabled]="salvando">Cancelar</button>
+    </div>
+  </form>
+</div>

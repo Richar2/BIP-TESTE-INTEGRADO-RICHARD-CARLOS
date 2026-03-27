@@ -1,0 +1,51 @@
+<h2>Transferencia de Valor</h2>
+
+<div *ngIf="mensagem" class="alert alert-success">{{ mensagem }}</div>
+<div *ngIf="erro" class="alert alert-error">{{ erro }}</div>
+
+<p *ngIf="loading" style="color: #1976d2;">Carregando beneficios...</p>
+
+<div class="card" *ngIf="!loading">
+  <form [formGroup]="form" (ngSubmit)="transferir()">
+    <div class="form-group">
+      <label for="origemId">Beneficio de Origem *</label>
+      <select id="origemId" formControlName="origemId">
+        <option [ngValue]="null" disabled>Selecione a origem</option>
+        <option *ngFor="let b of beneficios" [ngValue]="b.id">
+          {{ b.nome }} - R$ {{ b.valor | number:'1.2-2' }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="destinoId">Beneficio de Destino *</label>
+      <select id="destinoId" formControlName="destinoId">
+        <option [ngValue]="null" disabled>Selecione o destino</option>
+        <option *ngFor="let b of beneficios" [ngValue]="b.id">
+          {{ b.nome }} - R$ {{ b.valor | number:'1.2-2' }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="valor">Valor (R$) *</label>
+      <input id="valor" formControlName="valor" type="number" step="0.01" min="0.01" placeholder="0.00">
+      <div class="error-text" *ngIf="form.get('valor')?.invalid && form.get('valor')?.touched">
+        Valor deve ser maior que zero
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="observacao">Observacao</label>
+      <input id="observacao" formControlName="observacao" type="text" placeholder="Opcional" maxlength="255">
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-success" [disabled]="form.invalid || transferindo">
+        {{ transferindo ? 'Transferindo...' : 'Transferir' }}
+      </button>
+      <a routerLink="/historico" class="btn btn-primary">Ver Historico</a>
+      <button type="button" class="btn btn-danger" (click)="voltar()" [disabled]="transferindo">Voltar</button>
+    </div>
+  </form>
+</div>

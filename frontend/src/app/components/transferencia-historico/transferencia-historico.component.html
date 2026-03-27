@@ -1,0 +1,43 @@
+<h2>Historico de Transferencias</h2>
+
+<div *ngIf="erro" class="alert alert-error">{{ erro }}</div>
+
+<div class="actions">
+  <a routerLink="/transferencia" class="btn btn-success">Nova Transferencia</a>
+  <a routerLink="/beneficios" class="btn btn-primary">Voltar para Beneficios</a>
+</div>
+
+<p *ngIf="loading" style="margin-top: 16px; color: #1976d2;">Carregando...</p>
+
+<table *ngIf="!loading && transferencias.length > 0">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Origem</th>
+      <th>Destino</th>
+      <th>Valor (R$)</th>
+      <th>Data/Hora</th>
+      <th>Status</th>
+      <th>Observacao</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let t of transferencias">
+      <td>{{ t.id }}</td>
+      <td>{{ t.origemNome }}</td>
+      <td>{{ t.destinoNome }}</td>
+      <td>{{ t.valor | number:'1.2-2' }}</td>
+      <td>{{ t.dataHora | date:'dd/MM/yyyy HH:mm' }}</td>
+      <td>
+        <span [class]="t.status === 'CONCLUIDA' ? 'badge-active' : 'badge-inactive'">
+          {{ t.status }}
+        </span>
+      </td>
+      <td>{{ t.observacao || '-' }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<p *ngIf="!loading && transferencias.length === 0" style="margin-top: 16px; color: #999;">
+  Nenhuma transferencia realizada.
+</p>

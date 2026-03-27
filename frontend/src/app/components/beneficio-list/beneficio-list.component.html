@@ -1,0 +1,39 @@
+<h2>Beneficios</h2>
+
+<div *ngIf="mensagem" class="alert alert-success">{{ mensagem }}</div>
+<div *ngIf="erro" class="alert alert-error">{{ erro }}</div>
+
+<div class="actions">
+  <a routerLink="/beneficios/novo" class="btn btn-primary">Novo Beneficio</a>
+  <a routerLink="/transferencia" class="btn btn-warning">Transferir Valor</a>
+</div>
+
+<p *ngIf="loading" style="margin-top: 16px; color: #1976d2;">Carregando...</p>
+
+<table *ngIf="!loading && beneficios.length > 0">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nome</th>
+      <th>Descricao</th>
+      <th>Valor (R$)</th>
+      <th>Acoes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let b of beneficios">
+      <td>{{ b.id }}</td>
+      <td>{{ b.nome }}</td>
+      <td>{{ b.descricao }}</td>
+      <td>{{ b.valor | number:'1.2-2' }}</td>
+      <td>
+        <button class="btn btn-primary btn-sm" (click)="editar(b.id)">Editar</button>
+        <button class="btn btn-danger btn-sm" (click)="deletar(b.id)">Desativar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p *ngIf="!loading && beneficios.length === 0" style="margin-top: 16px; color: #999;">
+  Nenhum beneficio ativo cadastrado.
+</p>
