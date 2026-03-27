@@ -355,14 +355,4 @@ mvn test
 
 ---
 
-## 9. Melhorias Futuras
 
-Itens considerados mas nao implementados por estarem fora do escopo do teste:
-
-- **MOVIMENTACAO_BENEFICIO**: Tabela generica de auditoria para registrar qualquer alteracao de saldo (criacao, edicao manual, transferencia). Cada linha teria tipo (CREDITO/DEBITO), motivo (TRANSFERENCIA/AJUSTE/CRIACAO) e referencia opcional a transferencia. Seria uma evolucao natural da tabela TRANSFERENCIA para rastreabilidade completa.
-
-- **Paginacao**: `Pageable` nos endpoints de listagem para volumes maiores de dados.
-
-- **PostgreSQL**: Substituir H2 por banco relacional real em producao.
-
-- **Testes E2E**: Cypress ou Playwright para testes de fluxo completo no frontend.
